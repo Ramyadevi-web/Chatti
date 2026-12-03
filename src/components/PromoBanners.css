@@ -20,3 +20,18 @@
   .pb-menu{bottom:14px;padding:11px 28px}
 }
 @media(prefers-reduced-motion:reduce){.pb-overlay,.pb-modal{animation:none}}
+
+.pb-modal { position: relative; }
+.pb-close {
+  position: absolute !important;
+  top: 12px !important;
+  right: 12px !important;
+  left: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  z-index: 5;
+}
+
+/* Theenmura button: gold on dark green, matches the banner */
+.pb-menu.gold { background: #E39A1B; color: #14221b; }
+.pb-menu.gold:hover { background: #ffffff; color: #14221b; }

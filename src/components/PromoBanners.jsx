@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { FALL_MENU } from '../config'
+import { FALL_MENU , THEENMURA_MENU } from '../config'
 import './PromoBanners.css'
 
 /**
@@ -11,10 +11,19 @@ import './PromoBanners.css'
  */
 const BANNERS = [
   {
+    name: 'Theenmura',
+    desktop: '/images/banners/theenmura-desktop.webp',
+    mobile: '/images/banners/theenmura-mobile.webp',
+    label: 'Menu',
+     href: THEENMURA_MENU, // opens the Theenmura menu,
+     btnClass: 'gold',
+  },
+  {
     name: 'Kerala Fall Comforts',
     desktop: '/images/banners/fall-desktop.webp',
     mobile: '/images/banners/fall-mobile.webp',
-    menu: FALL_MENU,
+    label: 'Menu',
+    href: FALL_MENU, // opens the Fall menu
   },
 ]
 
@@ -49,7 +58,9 @@ export default function PromoBanners() {
                 <source media="(max-width: 768px)" srcSet={b.mobile} />
                 <img src={b.desktop} alt={b.name} decoding="async" />
               </picture>
-              <a className="pb-menu" href={b.menu} target="_blank" rel="noopener noreferrer">Menu</a>
+              {b.to
+  ? <Link className="pb-menu" to={b.to} onClick={() => setOpen(false)}>{b.label}</Link>
+  : <a className={`pb-menu ${b.btnClass || ''}`} href={b.href} target="_blank" rel="noopener noreferrer">{b.label}</a>}
             </div>
           ))}
         </div>
