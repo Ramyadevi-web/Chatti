@@ -162,7 +162,15 @@ function Enquiry() {
                 <option>Family / milestone</option><option>Restaurant buyout</option>
               </select>
             </div>
-            <div className="mt-field"><input type="number" min="1" placeholder=" " id="guests" name="guests" /><label htmlFor="guests">Approx. guests</label></div>
+           <div className="mt-field">
+              <select id="guests" name="guests" defaultValue="">
+                <option value="">Number of guests</option>
+                <option value="10-25">10–25</option>
+                <option value="25-50">25–50</option>
+                <option value="50-80">50–80</option>
+                <option value="80+">80+</option>
+              </select>
+            </div>
             <div className="mt-field"><input type="date" id="date" name="date" /><label htmlFor="date" className="mt-date">Preferred date</label></div>
             <div className="mt-field full"><textarea placeholder=" " id="message" name="message" /><label htmlFor="message">Tell us about your event</label></div>
             <div className="mt-field full">
