@@ -27,29 +27,6 @@ export const FALL_MENU = '/menu/fall-menu.html'
 export const BAR_MENU_IMAGE = '/menu/bar-menu.jpg'   // upload your bar menu image here
 
 
-
-const SECRET = 'muttchlounge excel'; // same value goes in src/config.js
-
-function doPost(e) {
-  try {
-    const d = JSON.parse(e.postData.contents);
-    if (d.secret !== SECRET) return out({ ok: false, error: 'unauthorized' });
-    const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-    sheet.appendRow([
-      new Date(), d.name || '', d.email || '', d.phone || '', d.event || '',
-      d.guests || '', d.date || '', d.message || '',
-      d.page || '', d.utm_source || '', d.utm_campaign || ''
-    ]);
-    return out({ ok: true });
-  } catch (err) {
-    return out({ ok: false, error: String(err) });
-  }
-}
-function out(o) {
-  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
-}
-
-
 export const SHEET = {
   url: 'https://script.google.com/macros/s/AKfycbz-KCHksi-xhIyZWiOZfiPGOjSSpM-LX-ofrYI9MN3Usi0WgwXC6-VrfXWBfp7or5J4Tw/exec',
   secret: 'muttchlounge excel', // Apps Script-la irukkura SECRET-oda same-a irukkanum
