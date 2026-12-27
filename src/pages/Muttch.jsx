@@ -163,12 +163,21 @@ function Enquiry() {
               </select>
             </div>
            <div className="mt-field">
-              <select id="guests" name="guests" defaultValue="">
-                <option value="">Number of guests</option>
-                <option value="10-25">10–25</option>
-                <option value="25-50">25–50</option>
-                <option value="50-80">50–80</option>
-                <option value="80+">80+</option>
+              <select id="guests" name="guests" required defaultValue="">
+                <option value="" disabled>Number of guests</option>
+                <option value="Less than 18">Less than 18</option>
+                <option value="18–39">18–39</option>
+                <option value="40–65">40–65</option>
+                <option value="65–150">65–150</option>
+                <option value="More than 150">More than 150</option>
+              </select>
+            </div>
+             <div className="mt-field">
+              <select id="slot" name="slot" required defaultValue="">
+                <option value="" disabled>Which slot are you planning to visit?</option>
+                <option value="High Tea">High Tea</option>
+                <option value="Lunch">Lunch</option>
+                <option value="Dinner">Dinner</option>
               </select>
             </div>
             <div className="mt-field"><input type="date" id="date" name="date" /><label htmlFor="date" className="mt-date">Preferred date</label></div>

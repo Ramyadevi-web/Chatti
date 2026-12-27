@@ -12,7 +12,8 @@ export async function saveToSheet(data) {
       body: JSON.stringify({
         secret: SHEET.secret,
         name: data.name, email: data.email, phone: data.phone,
-        event: data.event, guests: data.guests, date: data.date, message: data.message,
+        event: data.event, guests: data.guests,guests: data.guests,
+slot: data.slot, date: data.date, message: data.message,
         page: window.location.pathname,
         utm_source: q.get('utm_source') || '',
         utm_campaign: q.get('utm_campaign') || '',

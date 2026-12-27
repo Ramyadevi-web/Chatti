@@ -29,6 +29,7 @@ export async function sendEnquiry(data, options = {}) {
         event: data.event || '',
         guests: data.guests || '',
         date: data.date || '',
+        slot: data.slot || '',
         message: data.message || '',
       },
     }),
