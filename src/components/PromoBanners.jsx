@@ -10,14 +10,14 @@ import './PromoBanners.css'
  * Menu images -> public/menu/        (names below)
  */
 const BANNERS = [
-  {
-    name: 'Theenmura',
-    desktop: '/images/banners/theenmura-desktop.webp',
-    mobile: '/images/banners/theenmura-mobile.webp',
-    label: 'Menu',
-     href: THEENMURA_MENU, // opens the Theenmura menu,
-     btnClass: 'gold',
-  },
+  // {
+  //   name: 'Theenmura',
+  //   desktop: '/images/banners/theenmura-desktop.webp',
+  //   mobile: '/images/banners/theenmura-mobile.webp',
+  //   label: 'Menu',
+  //    href: THEENMURA_MENU, // opens the Theenmura menu,
+  //    btnClass: 'gold',
+  // },
   {
     name: 'Kerala Fall Comforts',
     desktop: '/images/banners/fall-desktop.webp',
