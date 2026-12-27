@@ -21,7 +21,7 @@
 }
 @media(prefers-reduced-motion:reduce){.pb-overlay,.pb-modal{animation:none}}
 
-.pb-modal { position: relative; }
+/* .pb-modal { position: relative; }
 .pb-close {
   position: absolute !important;
   top: 12px !important;
@@ -29,6 +29,25 @@
   left: auto !important;
   bottom: auto !important;
   transform: none !important;
+  z-index: 5;
+} */
+
+.pb-modal{
+  position: relative;
+  width: fit-content;      /* image width-ku mattum */
+  max-width: 92vw;
+  margin: 0 auto;
+}
+.pb-modal img{
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.pb-close{
+  position: absolute !important;
+  top: 55px !important;
+  right: 10px !important;
+  left: auto !important;
   z-index: 5;
 }
 
