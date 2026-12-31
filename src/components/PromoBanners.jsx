@@ -8,7 +8,10 @@ import './PromoBanners.css'
  *
  * Images  -> public/images/banners/   (names below)
  * Menu images -> public/menu/        (names below)
+ * 
+ * 
  */
+
 const BANNERS = [
   // {
   //   name: 'Theenmura',
@@ -18,14 +21,17 @@ const BANNERS = [
   //    href: THEENMURA_MENU, // opens the Theenmura menu,
   //    btnClass: 'gold',
   // },
-  {
-    name: 'Kerala Fall Comforts',
-    desktop: '/images/banners/fall-desktop.webp',
-    mobile: '/images/banners/fall-mobile.webp',
-    label: 'Menu',
-    href: FALL_MENU, // opens the Fall menu
-  },
+  // {
+  //   name: 'Kerala Fall Comforts',
+  //   desktop: '/images/banners/fall-desktop.webp',
+  //   mobile: '/images/banners/fall-mobile.webp',
+  //   label: 'Menu',
+  //   href: FALL_MENU, // opens the Fall menu
+  // },
 ]
+
+
+
 
 // module-level flag: shows once per page load / refresh, not again when moving between pages
 let alreadyShown = false
@@ -44,6 +50,7 @@ export default function PromoBanners() {
     return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey) }
   }, [open])
 
+  if(!BANNERS.length) return null
   if (!open) return null
 
   return (
