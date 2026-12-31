@@ -37,21 +37,30 @@ const BANNERS = [
 let alreadyShown = false
 
 export default function PromoBanners() {
-  const [open, setOpen] = useState(() => !alreadyShown)
+  const [open, setOpen] = useState(() => !alreadyShown && BANNERS.length > 0)
 
   useEffect(() => { alreadyShown = true }, [])
 
-  useEffect(() => {
-    if (!open) return
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    const onKey = (e) => e.key === 'Escape' && setOpen(false)
-    window.addEventListener('keydown', onKey)
-    return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey) }
-  }, [open])
+  // useEffect(() => {
+  //   if (!open) return
+  //   const prev = document.body.style.overflow
+  //   document.body.style.overflow = 'hidden'
+  //   const onKey = (e) => e.key === 'Escape' && setOpen(false)
+  //   window.addEventListener('keydown', onKey)
+  //   return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey) }
+  // }, [open])
 
-  if(!BANNERS.length) return null
-  if (!open) return null
+  useEffect(() => {
+  if (!open || !BANNERS.length) return
+  const prev = document.body.style.overflow
+  document.body.style.overflow = 'hidden'
+  const onKey = (e) => e.key === 'Escape' && setOpen(false)
+  window.addEventListener('keydown', onKey)
+  return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey) }
+}, [open])
+
+ if (!open || !BANNERS.length) return null
+
 
   return (
     <div className="pb-overlay" role="dialog" aria-modal="true" aria-label="Offers" onClick={() => setOpen(false)}>
@@ -59,15 +68,17 @@ export default function PromoBanners() {
         <button className="pb-close" onClick={() => setOpen(false)} aria-label="Close banners">×</button>
         <div className="pb-scroll">
         <div className={`pb-grid ${BANNERS.length === 1 ? 'single' : ''}`}>
-          {BANNERS.map((b) => (
+              {BANNERS.map((b) => (
             <div className="pb-card" key={b.name}>
               <picture>
                 <source media="(max-width: 768px)" srcSet={b.mobile} />
                 <img src={b.desktop} alt={b.name} decoding="async" />
               </picture>
-              {b.to
-  ? <Link className="pb-menu" to={b.to} onClick={() => setOpen(false)}>{b.label}</Link>
-  : <a className={`pb-menu ${b.btnClass || ''}`} href={b.href} target="_blank" rel="noopener noreferrer">{b.label}</a>}
+              {b.href && (
+                <a className={`pb-menu ${b.btnClass || ''}`} href={b.href} target="_blank" rel="noopener noreferrer">
+                  {b.label}
+                </a>
+              )}
             </div>
           ))}
         </div>
